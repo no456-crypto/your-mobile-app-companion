@@ -31,6 +31,16 @@ const App = () => (
                 <Dashboard />
               </ProtectedRoute>
             } />
+            <Route path="/subject/:subjectId" element={
+              <ProtectedRoute>
+                <SubjectChapters />
+              </ProtectedRoute>
+            } />
+            <Route path="/chapter/:chapterId" element={
+              <ProtectedRoute>
+                <ChapterNotes />
+              </ProtectedRoute>
+            } />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
