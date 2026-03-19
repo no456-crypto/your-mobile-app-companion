@@ -43,6 +43,16 @@ const App = () => (
                 <ChapterNotes />
               </ProtectedRoute>
             } />
+            <Route path="/textbooks" element={
+              <ProtectedRoute>
+                <Textbooks />
+              </ProtectedRoute>
+            } />
+            <Route path="/textbook/:textbookId" element={
+              <ProtectedRoute>
+                <TextbookViewer />
+              </ProtectedRoute>
+            } />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>

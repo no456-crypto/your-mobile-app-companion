@@ -76,7 +76,7 @@ const Dashboard = () => {
               <span className="text-xs font-medium">AI Tools</span>
             </CardContent>
           </Card>
-          <Card className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-shadow">
+          <Card className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-shadow" onClick={() => navigate("/textbooks")}>
             <CardContent className="flex flex-col items-center justify-center p-4 text-center">
               <FileText className="h-6 w-6 text-primary mb-2" />
               <span className="text-xs font-medium">Textbooks</span>
