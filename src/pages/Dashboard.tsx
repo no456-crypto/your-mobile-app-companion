@@ -96,17 +96,15 @@ const Dashboard = () => {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {subjects.map((subject) => (
               <Card
-                key={subject.name}
+                key={subject.id}
                 className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
+                onClick={() => navigate(`/subject/${subject.id}`)}
               >
                 <CardContent className="p-4">
                   <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl text-lg ${subject.color}`}>
                     {subject.icon}
                   </div>
                   <h3 className="mt-3 font-semibold text-sm">{subject.name}</h3>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {subject.chapters} chapters
-                  </p>
                 </CardContent>
               </Card>
             ))}
