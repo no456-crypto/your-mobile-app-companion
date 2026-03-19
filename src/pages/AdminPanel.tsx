@@ -442,6 +442,46 @@ const AdminPanel = () => {
               </CardContent>
             </Card>
           </TabsContent>
+
+          {/* ---- USERS TAB ---- */}
+          <TabsContent value="users" className="space-y-4">
+            <Card className="border-0 shadow-md">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base">Manage User Plans</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {profiles.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No users yet</p>
+                ) : (
+                  <div className="space-y-2">
+                    {profiles.map((p) => (
+                      <div key={p.id} className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-3">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium truncate">{p.full_name || "No name"}</p>
+                          <p className="text-xs text-muted-foreground">
+                            Plan: <span className={p.plan === "free" ? "text-muted-foreground" : "text-primary font-semibold"}>{p.plan}</span>
+                          </p>
+                        </div>
+                        <Select
+                          value={p.plan}
+                          onValueChange={(v) => updatePlan(p.user_id, v)}
+                        >
+                          <SelectTrigger className="w-28">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="free">Free</SelectItem>
+                            <SelectItem value="base">Base</SelectItem>
+                            <SelectItem value="ai">AI Plan</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
         </Tabs>
       </main>
     </div>
