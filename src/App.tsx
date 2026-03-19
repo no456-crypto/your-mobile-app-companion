@@ -60,6 +60,11 @@ const App = () => (
                 <AdminPanel />
               </ProtectedRoute>
             } />
+            <Route path="/payment" element={
+              <ProtectedRoute>
+                <Payment />
+              </ProtectedRoute>
+            } />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </AuthProvider>
