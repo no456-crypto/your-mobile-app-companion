@@ -3,7 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, Brain, LogOut, Sparkles, FileText, Star } from "lucide-react";
+import { BookOpen, Brain, LogOut, Sparkles, FileText, Star, Settings } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 interface Subject {
@@ -50,10 +50,15 @@ const Dashboard = () => {
             </div>
             <span className="text-lg font-bold">Azure 43</span>
           </div>
-          <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="mr-2 h-4 w-4" />
-            Sign out
-          </Button>
+          <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" onClick={() => navigate("/admin")}>
+              <Settings className="h-4 w-4" />
+            </Button>
+            <Button variant="ghost" size="sm" onClick={handleSignOut}>
+              <LogOut className="mr-2 h-4 w-4" />
+              Sign out
+            </Button>
+          </div>
         </div>
       </header>
 
