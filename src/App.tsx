@@ -14,6 +14,7 @@ import ChapterNotes from "./pages/ChapterNotes";
 import Textbooks from "./pages/Textbooks";
 import TextbookViewer from "./pages/TextbookViewer";
 import AdminPanel from "./pages/AdminPanel";
+import Payment from "./pages/Payment";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
