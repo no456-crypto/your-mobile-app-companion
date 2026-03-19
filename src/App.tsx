@@ -11,6 +11,8 @@ import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import SubjectChapters from "./pages/SubjectChapters";
 import ChapterNotes from "./pages/ChapterNotes";
+import Textbooks from "./pages/Textbooks";
+import TextbookViewer from "./pages/TextbookViewer";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -39,6 +41,16 @@ const App = () => (
             <Route path="/chapter/:chapterId" element={
               <ProtectedRoute>
                 <ChapterNotes />
+              </ProtectedRoute>
+            } />
+            <Route path="/textbooks" element={
+              <ProtectedRoute>
+                <Textbooks />
+              </ProtectedRoute>
+            } />
+            <Route path="/textbook/:textbookId" element={
+              <ProtectedRoute>
+                <TextbookViewer />
               </ProtectedRoute>
             } />
             <Route path="*" element={<NotFound />} />
