@@ -77,7 +77,20 @@ const AdminPanel = () => {
     if (data) setSubjects(data);
   };
 
-  const fetchChapters = async (subjectId: string) => {
+  const fetchProfiles = async () => {
+    const { data } = await supabase.from("profiles").select("*").order("created_at", { ascending: false });
+    if (data) setProfiles(data);
+  };
+
+  const updatePlan = async (userId: string, plan: string) => {
+    const { error } = await supabase.from("profiles").update({ plan }).eq("user_id", userId);
+    if (error) toast.error("Failed to update plan");
+    else {
+      toast.success(`Plan updated to ${plan}`);
+      fetchProfiles();
+    }
+  };
+
     const { data } = await supabase
       .from("chapters")
       .select("*")
