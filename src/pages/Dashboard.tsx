@@ -127,7 +127,7 @@ const Dashboard = () => {
                   <p className="text-xs text-muted-foreground">Get flashcards, summaries & more — ₹60/2 months</p>
                 </div>
               </div>
-              <Button size="sm">Upgrade</Button>
+              <Button size="sm" onClick={() => navigate("/payment")}>Upgrade</Button>
             </CardContent>
           </Card>
         )}

@@ -14,6 +14,7 @@ import ChapterNotes from "./pages/ChapterNotes";
 import Textbooks from "./pages/Textbooks";
 import TextbookViewer from "./pages/TextbookViewer";
 import AdminPanel from "./pages/AdminPanel";
+import Payment from "./pages/Payment";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -57,6 +58,11 @@ const App = () => (
             <Route path="/admin" element={
               <ProtectedRoute>
                 <AdminPanel />
+              </ProtectedRoute>
+            } />
+            <Route path="/payment" element={
+              <ProtectedRoute>
+                <Payment />
               </ProtectedRoute>
             } />
             <Route path="*" element={<NotFound />} />

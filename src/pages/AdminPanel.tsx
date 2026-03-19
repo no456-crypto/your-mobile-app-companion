@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft, Plus, Trash2, Upload, FileText, BookOpen, Layers } from "lucide-react";
+import { ArrowLeft, Plus, Trash2, Upload, FileText, BookOpen, Layers, Users } from "lucide-react";
 import { toast } from "sonner";
 
 interface Subject {
@@ -33,6 +33,14 @@ interface Note {
   content: string | null;
 }
 
+interface Profile {
+  id: string;
+  user_id: string;
+  full_name: string | null;
+  plan: string;
+  created_at: string;
+}
+
 const AdminPanel = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -42,7 +50,7 @@ const AdminPanel = () => {
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>("");
   const [selectedChapterId, setSelectedChapterId] = useState<string>("");
 
-  // Form states
+  const [profiles, setProfiles] = useState<Profile[]>([]);
   const [newSubjectName, setNewSubjectName] = useState("");
   const [newSubjectIcon, setNewSubjectIcon] = useState("📚");
   const [newChapterName, setNewChapterName] = useState("");
@@ -57,6 +65,7 @@ const AdminPanel = () => {
 
   useEffect(() => {
     fetchSubjects();
+    fetchProfiles();
   }, []);
 
   useEffect(() => {
@@ -66,6 +75,20 @@ const AdminPanel = () => {
   const fetchSubjects = async () => {
     const { data } = await supabase.from("subjects").select("*").order("sort_order");
     if (data) setSubjects(data);
+  };
+
+  const fetchProfiles = async () => {
+    const { data } = await supabase.from("profiles").select("*").order("created_at", { ascending: false });
+    if (data) setProfiles(data);
+  };
+
+  const updatePlan = async (userId: string, plan: string) => {
+    const { error } = await supabase.from("profiles").update({ plan }).eq("user_id", userId);
+    if (error) toast.error("Failed to update plan");
+    else {
+      toast.success(`Plan updated to ${plan}`);
+      fetchProfiles();
+    }
   };
 
   const fetchChapters = async (subjectId: string) => {
@@ -201,7 +224,7 @@ const AdminPanel = () => {
 
       <main className="mx-auto max-w-5xl px-4 py-6">
         <Tabs defaultValue="notes" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="notes" className="text-xs sm:text-sm">
               <FileText className="mr-1.5 h-4 w-4" />
               Notes
@@ -213,6 +236,10 @@ const AdminPanel = () => {
             <TabsTrigger value="pdfs" className="text-xs sm:text-sm">
               <Upload className="mr-1.5 h-4 w-4" />
               PDFs
+            </TabsTrigger>
+            <TabsTrigger value="users" className="text-xs sm:text-sm">
+              <Users className="mr-1.5 h-4 w-4" />
+              Users
             </TabsTrigger>
           </TabsList>
 
@@ -412,6 +439,46 @@ const AdminPanel = () => {
                   <Upload className="mr-2 h-4 w-4" />
                   {uploading ? "Uploading..." : "Upload PDF"}
                 </Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* ---- USERS TAB ---- */}
+          <TabsContent value="users" className="space-y-4">
+            <Card className="border-0 shadow-md">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base">Manage User Plans</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {profiles.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No users yet</p>
+                ) : (
+                  <div className="space-y-2">
+                    {profiles.map((p) => (
+                      <div key={p.id} className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-3">
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium truncate">{p.full_name || "No name"}</p>
+                          <p className="text-xs text-muted-foreground">
+                            Plan: <span className={p.plan === "free" ? "text-muted-foreground" : "text-primary font-semibold"}>{p.plan}</span>
+                          </p>
+                        </div>
+                        <Select
+                          value={p.plan}
+                          onValueChange={(v) => updatePlan(p.user_id, v)}
+                        >
+                          <SelectTrigger className="w-28">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="free">Free</SelectItem>
+                            <SelectItem value="base">Base</SelectItem>
+                            <SelectItem value="ai">AI Plan</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </CardContent>
             </Card>
           </TabsContent>
