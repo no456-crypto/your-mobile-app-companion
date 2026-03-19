@@ -33,6 +33,14 @@ interface Note {
   content: string | null;
 }
 
+interface Profile {
+  id: string;
+  user_id: string;
+  full_name: string | null;
+  plan: string;
+  created_at: string;
+}
+
 const AdminPanel = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
