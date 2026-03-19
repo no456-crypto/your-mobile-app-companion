@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ArrowLeft, Plus, Trash2, Upload, FileText, BookOpen, Layers } from "lucide-react";
+import { ArrowLeft, Plus, Trash2, Upload, FileText, BookOpen, Layers, Users } from "lucide-react";
 import { toast } from "sonner";
 
 interface Subject {
