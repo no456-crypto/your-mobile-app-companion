@@ -224,7 +224,7 @@ const AdminPanel = () => {
 
       <main className="mx-auto max-w-5xl px-4 py-6">
         <Tabs defaultValue="notes" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="notes" className="text-xs sm:text-sm">
               <FileText className="mr-1.5 h-4 w-4" />
               Notes
@@ -236,6 +236,10 @@ const AdminPanel = () => {
             <TabsTrigger value="pdfs" className="text-xs sm:text-sm">
               <Upload className="mr-1.5 h-4 w-4" />
               PDFs
+            </TabsTrigger>
+            <TabsTrigger value="users" className="text-xs sm:text-sm">
+              <Users className="mr-1.5 h-4 w-4" />
+              Users
             </TabsTrigger>
           </TabsList>
 
