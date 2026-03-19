@@ -50,7 +50,7 @@ const AdminPanel = () => {
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>("");
   const [selectedChapterId, setSelectedChapterId] = useState<string>("");
 
-  // Form states
+  const [profiles, setProfiles] = useState<Profile[]>([]);
   const [newSubjectName, setNewSubjectName] = useState("");
   const [newSubjectIcon, setNewSubjectIcon] = useState("📚");
   const [newChapterName, setNewChapterName] = useState("");
