@@ -65,6 +65,7 @@ const AdminPanel = () => {
 
   useEffect(() => {
     fetchSubjects();
+    fetchProfiles();
   }, []);
 
   useEffect(() => {
