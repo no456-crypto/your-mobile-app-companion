@@ -6,22 +6,30 @@ import { Card, CardContent } from "@/components/ui/card";
 import { BookOpen, Brain, LogOut, Sparkles, FileText, Star } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
+interface Subject {
+  id: string;
+  name: string;
+  icon: string;
+  color: string;
+}
+
 const Dashboard = () => {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const [profile, setProfile] = useState<{ full_name: string; plan: string } | null>(null);
+  const [subjects, setSubjects] = useState<Subject[]>([]);
 
   useEffect(() => {
-    const fetchProfile = async () => {
+    const fetchData = async () => {
       if (!user) return;
-      const { data } = await supabase
-        .from("profiles")
-        .select("full_name, plan")
-        .eq("user_id", user.id)
-        .single();
-      if (data) setProfile(data);
+      const [profileRes, subjectsRes] = await Promise.all([
+        supabase.from("profiles").select("full_name, plan").eq("user_id", user.id).single(),
+        supabase.from("subjects").select("*").order("sort_order"),
+      ]);
+      if (profileRes.data) setProfile(profileRes.data);
+      if (subjectsRes.data) setSubjects(subjectsRes.data);
     };
-    fetchProfile();
+    fetchData();
   }, [user]);
 
   const handleSignOut = async () => {
@@ -30,15 +38,6 @@ const Dashboard = () => {
   };
 
   const displayName = profile?.full_name || user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Student";
-
-  const subjects = [
-    { name: "Mathematics", icon: "📐", color: "bg-blue-500/10 text-blue-600", chapters: 15 },
-    { name: "Science", icon: "🔬", color: "bg-green-500/10 text-green-600", chapters: 12 },
-    { name: "English", icon: "📖", color: "bg-purple-500/10 text-purple-600", chapters: 10 },
-    { name: "Social Science", icon: "🌍", color: "bg-orange-500/10 text-orange-600", chapters: 14 },
-    { name: "Hindi", icon: "📝", color: "bg-red-500/10 text-red-600", chapters: 8 },
-    { name: "Computer Science", icon: "💻", color: "bg-cyan-500/10 text-cyan-600", chapters: 11 },
-  ];
 
   return (
     <div className="min-h-screen bg-background">
@@ -97,17 +96,15 @@ const Dashboard = () => {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             {subjects.map((subject) => (
               <Card
-                key={subject.name}
+                key={subject.id}
                 className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5"
+                onClick={() => navigate(`/subject/${subject.id}`)}
               >
                 <CardContent className="p-4">
                   <div className={`inline-flex h-10 w-10 items-center justify-center rounded-xl text-lg ${subject.color}`}>
                     {subject.icon}
                   </div>
                   <h3 className="mt-3 font-semibold text-sm">{subject.name}</h3>
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {subject.chapters} chapters
-                  </p>
                 </CardContent>
               </Card>
             ))}

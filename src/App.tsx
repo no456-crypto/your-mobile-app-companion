@@ -9,6 +9,8 @@ import Index from "./pages/Index";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
+import SubjectChapters from "./pages/SubjectChapters";
+import ChapterNotes from "./pages/ChapterNotes";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -27,6 +29,16 @@ const App = () => (
             <Route path="/dashboard" element={
               <ProtectedRoute>
                 <Dashboard />
+              </ProtectedRoute>
+            } />
+            <Route path="/subject/:subjectId" element={
+              <ProtectedRoute>
+                <SubjectChapters />
+              </ProtectedRoute>
+            } />
+            <Route path="/chapter/:chapterId" element={
+              <ProtectedRoute>
+                <ChapterNotes />
               </ProtectedRoute>
             } />
             <Route path="*" element={<NotFound />} />
