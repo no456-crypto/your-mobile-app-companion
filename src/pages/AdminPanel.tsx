@@ -91,6 +91,7 @@ const AdminPanel = () => {
     }
   };
 
+  const fetchChapters = async (subjectId: string) => {
     const { data } = await supabase
       .from("chapters")
       .select("*")
