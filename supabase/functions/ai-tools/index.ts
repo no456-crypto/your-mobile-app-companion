@@ -23,12 +23,12 @@ serve(async (req) => {
         userPrompt = `Generate 10 flashcards for the chapter "${chapterName}" from ${subjectName} (CBSE Class 10).${noteContent ? `\n\nReference notes:\n${noteContent}` : ""}`;
         break;
       case "summary":
-        systemPrompt = "You are an expert CBSE Class 10 teacher. Summarize the given chapter in a clear, concise way covering all key concepts. Use bullet points and headings.";
-        userPrompt = `Summarize the chapter "${chapterName}" from ${subjectName} (CBSE Class 10) covering all important concepts, formulas, and definitions.${noteContent ? `\n\nReference notes:\n${noteContent}` : ""}`;
+        systemPrompt = "You are an expert CBSE Class 10 teacher. Summarize the chapter using clean markdown formatting. Use ## for section headings, **bold** for key terms, bullet points for concepts, and separate sections clearly. Include: Key Concepts, Important Formulas (if any), Definitions, and Key Takeaways.";
+        userPrompt = `Summarize the chapter "${chapterName}" from ${subjectName} (CBSE Class 10) covering all important concepts, formulas, and definitions. Use clean structured markdown.${noteContent ? `\n\nReference notes:\n${noteContent}` : ""}`;
         break;
       case "important-questions":
-        systemPrompt = "You are an expert CBSE Class 10 teacher. Generate 15 important exam questions (mix of 1-mark, 3-mark, and 5-mark) for the given chapter. Include expected answers briefly.";
-        userPrompt = `Generate 15 important exam questions for "${chapterName}" from ${subjectName} (CBSE Class 10). Mix short answer, long answer, and MCQ types.${noteContent ? `\n\nReference notes:\n${noteContent}` : ""}`;
+        systemPrompt = "You are an expert CBSE Class 10 teacher. Generate 15 important exam questions (mix of 1-mark, 3-mark, and 5-mark). For EACH question, include a **Keywords** line listing 2-4 key terms/concepts tested. Format: Q1 (marks): question\\n**Keywords:** term1, term2\\nAnswer: ...";
+        userPrompt = `Generate 15 important exam questions with keywords for "${chapterName}" from ${subjectName} (CBSE Class 10). For each question, list the keywords/concepts it tests. Mix short answer, long answer, and MCQ types.${noteContent ? `\n\nReference notes:\n${noteContent}` : ""}`;
         break;
       default:
         throw new Error("Invalid type. Use: flashcards, summary, important-questions");

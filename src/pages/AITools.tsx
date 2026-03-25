@@ -6,6 +6,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, Brain, FileText, HelpCircle, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
+import React from "react";
+
+const renderBold = (text: string) => {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={i} className="text-primary font-semibold">{part.slice(2, -2)}</strong>
+      : <React.Fragment key={i}>{part}</React.Fragment>
+  );
+};
 
 interface Subject {
   id: string;
@@ -172,8 +182,22 @@ const AITools = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="prose prose-sm max-w-none whitespace-pre-wrap text-foreground">
-                {result}
+              <div className="prose prose-sm max-w-none text-foreground
+                prose-headings:text-foreground prose-headings:font-bold prose-headings:mt-4 prose-headings:mb-2
+                prose-h2:text-base prose-h3:text-sm
+                prose-p:leading-relaxed prose-p:mb-3
+                prose-ul:my-2 prose-li:my-0.5
+                prose-strong:text-primary prose-strong:font-semibold
+                [&_hr]:my-4 [&_hr]:border-border">
+                {result.split('\n').map((line, i) => {
+                  if (line.startsWith('## ')) return <h2 key={i}>{line.slice(3)}</h2>;
+                  if (line.startsWith('### ')) return <h3 key={i}>{line.slice(4)}</h3>;
+                  if (line.startsWith('---')) return <hr key={i} />;
+                  if (line.startsWith('- ') || line.startsWith('* ')) return <li key={i} className="ml-4 list-disc">{renderBold(line.slice(2))}</li>;
+                  if (line.match(/^\*\*Keywords?:\*\*/i)) return <p key={i} className="text-xs bg-primary/5 rounded-md px-3 py-1.5 mb-2 text-primary font-medium">{renderBold(line)}</p>;
+                  if (line.trim() === '') return <div key={i} className="h-2" />;
+                  return <p key={i}>{renderBold(line)}</p>;
+                })}
               </div>
             </CardContent>
           </Card>
