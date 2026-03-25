@@ -26,10 +26,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
+      (event, session) => {
         setSession(session);
         setUser(session?.user ?? null);
         setLoading(false);
+        // On fresh sign-in, invalidate all other device sessions
+        if (event === "SIGNED_IN" && session) {
+          supabase.auth.signOut({ scope: "others" });
+        }
       }
     );
 
