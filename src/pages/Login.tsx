@@ -22,6 +22,8 @@ const Login = () => {
     if (error) {
       toast({ title: "Login failed", description: error.message, variant: "destructive" });
     } else {
+      // Sign out all other sessions so only this device stays active
+      await supabase.auth.signOut({ scope: "others" });
       navigate("/dashboard");
     }
     setLoading(false);
