@@ -75,7 +75,7 @@ const Dashboard = () => {
 
         {/* Quick Actions */}
         <div className="grid grid-cols-3 gap-3">
-          <Card className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-shadow">
+          <Card className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-shadow" onClick={() => navigate("/ai-tools")}>
             <CardContent className="flex flex-col items-center justify-center p-4 text-center">
               <Brain className="h-6 w-6 text-primary mb-2" />
               <span className="text-xs font-medium">AI Tools</span>

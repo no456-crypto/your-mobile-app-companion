@@ -56,6 +56,11 @@ const App = () => (
                 <TextbookViewer />
               </ProtectedRoute>
             } />
+            <Route path="/ai-tools" element={
+              <ProtectedRoute>
+                <AITools />
+              </ProtectedRoute>
+            } />
             <Route path="/admin" element={
               <ProtectedRoute>
                 <AdminPanel />
