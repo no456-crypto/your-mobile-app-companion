@@ -3,7 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, Brain, LogOut, Sparkles, FileText, Star, Settings } from "lucide-react";
+import { BookOpen, Brain, LogOut, Sparkles, FileText, Star, Settings, MessageCircle, Flame } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 interface Subject {
@@ -74,11 +74,23 @@ const Dashboard = () => {
         </div>
 
         {/* Quick Actions */}
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
           <Card className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-shadow" onClick={() => navigate("/ai-tools")}>
             <CardContent className="flex flex-col items-center justify-center p-4 text-center">
               <Brain className="h-6 w-6 text-primary mb-2" />
               <span className="text-xs font-medium">AI Tools</span>
+            </CardContent>
+          </Card>
+          <Card className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-shadow" onClick={() => navigate("/ai-solver")}>
+            <CardContent className="flex flex-col items-center justify-center p-4 text-center">
+              <MessageCircle className="h-6 w-6 text-primary mb-2" />
+              <span className="text-xs font-medium">AI Solver</span>
+            </CardContent>
+          </Card>
+          <Card className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-shadow bg-destructive/5" onClick={() => navigate("/beast-mode")}>
+            <CardContent className="flex flex-col items-center justify-center p-4 text-center">
+              <Flame className="h-6 w-6 text-destructive mb-2" />
+              <span className="text-xs font-medium text-destructive">Beast Mode</span>
             </CardContent>
           </Card>
           <Card className="cursor-pointer border-0 shadow-md hover:shadow-lg transition-shadow" onClick={() => navigate("/textbooks")}>

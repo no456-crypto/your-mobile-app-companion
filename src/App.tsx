@@ -15,6 +15,8 @@ import Textbooks from "./pages/Textbooks";
 import TextbookViewer from "./pages/TextbookViewer";
 import AdminPanel from "./pages/AdminPanel";
 import AITools from "./pages/AITools";
+import AISolver from "./pages/AISolver";
+import BeastMode from "./pages/BeastMode";
 import Payment from "./pages/Payment";
 import NotFound from "./pages/NotFound";
 
@@ -59,6 +61,16 @@ const App = () => (
             <Route path="/ai-tools" element={
               <ProtectedRoute>
                 <AITools />
+              </ProtectedRoute>
+            } />
+            <Route path="/ai-solver" element={
+              <ProtectedRoute>
+                <AISolver />
+              </ProtectedRoute>
+            } />
+            <Route path="/beast-mode" element={
+              <ProtectedRoute>
+                <BeastMode />
               </ProtectedRoute>
             } />
             <Route path="/admin" element={
