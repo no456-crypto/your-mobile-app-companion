@@ -63,6 +63,16 @@ const App = () => (
                 <AITools />
               </ProtectedRoute>
             } />
+            <Route path="/ai-solver" element={
+              <ProtectedRoute>
+                <AISolver />
+              </ProtectedRoute>
+            } />
+            <Route path="/beast-mode" element={
+              <ProtectedRoute>
+                <BeastMode />
+              </ProtectedRoute>
+            } />
             <Route path="/admin" element={
               <ProtectedRoute>
                 <AdminPanel />
