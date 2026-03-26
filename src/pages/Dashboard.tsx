@@ -3,7 +3,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { BookOpen, Brain, LogOut, Sparkles, FileText, Star, Settings } from "lucide-react";
+import { BookOpen, Brain, LogOut, Sparkles, FileText, Star, Settings, MessageCircle, Flame } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 interface Subject {
