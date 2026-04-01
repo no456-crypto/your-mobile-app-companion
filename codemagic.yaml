@@ -3,20 +3,19 @@ workflows:
     name: Android APK Build
     max_build_duration: 30
     instance_type: mac_mini_m1
+    environment:
+      java: 17 # Sets the correct Java version for Android
     scripts:
-      - name: Force Gradle Build
+      - name: Generate Wrapper and Build
         script: |
-          # 1. Install Gradle via Homebrew
-          brew install gradle
+          # 1. Create the wrapper files since they are missing from GitHub
+          gradle wrapper
           
-          # 2. Ensure we are in the root directory
-          cd $CM_BUILD_DIR
+          # 2. Fix permissions
+          chmod +x gradlew
           
-          # 3. Check if the file exists (for the log)
-          ls -la build.gradle
-          
-          # 4. Run the build using the installed Gradle
-          gradle assembleDebug --stacktrace
+          # 3. Build the APK
+          ./gradlew assembleDebug --stacktrace
     artifacts:
       - "**/build/outputs/apk/debug/*.apk"
     publishing:
