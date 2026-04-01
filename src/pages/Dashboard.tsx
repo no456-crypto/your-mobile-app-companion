@@ -16,6 +16,7 @@ interface Subject {
 
 const Dashboard = () => {
   const { user, signOut } = useAuth();
+  const { isAdmin } = useAdminCheck();
   const navigate = useNavigate();
   const [profile, setProfile] = useState<{ full_name: string; plan: string } | null>(null);
   const [subjects, setSubjects] = useState<Subject[]>([]);
