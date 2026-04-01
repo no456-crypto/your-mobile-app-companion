@@ -4,13 +4,19 @@ workflows:
     max_build_duration: 30
     instance_type: mac_mini_m1
     scripts:
-      - name: Install Gradle and Build
+      - name: Force Gradle Build
         script: |
-          # Install gradle if the wrapper is missing
+          # 1. Install Gradle via Homebrew
           brew install gradle
           
-          # Try to build using the installed gradle instead of the wrapper
-          gradle assembleDebug
+          # 2. Ensure we are in the root directory
+          cd $CM_BUILD_DIR
+          
+          # 3. Check if the file exists (for the log)
+          ls -la build.gradle
+          
+          # 4. Run the build using the installed Gradle
+          gradle assembleDebug --stacktrace
     artifacts:
       - "**/build/outputs/apk/debug/*.apk"
     publishing:
