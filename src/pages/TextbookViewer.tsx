@@ -29,10 +29,10 @@ const TextbookViewer = () => {
 
       if (data) {
         setTextbook(data);
-        const { data: urlData } = supabase.storage
+        const { data: signedData } = await supabase.storage
           .from("textbooks")
-          .getPublicUrl(data.file_path);
-        setPdfUrl(urlData.publicUrl);
+          .createSignedUrl(data.file_path, 3600);
+        if (signedData) setPdfUrl(signedData.signedUrl);
       }
       setLoading(false);
     };
