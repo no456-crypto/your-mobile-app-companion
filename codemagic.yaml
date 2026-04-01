@@ -4,21 +4,31 @@ workflows:
     max_build_duration: 30
     instance_type: mac_mini_m1
     environment:
-      java: 17 # Sets the correct Java version for Android
+      java: 17
     scripts:
-      - name: Generate Wrapper and Build
+      - name: Locate and Build
         script: |
-          # 1. Create the wrapper files since they are missing from GitHub
+          # 1. Find the REAL project directory (where build.gradle lives)
+          PROJECT_ROOT=$(find . -name "build.gradle" -exec dirname {} + | head -n 1)
+          
+          if [ -z "$PROJECT_ROOT" ]; then
+            echo "CRITICAL ERROR: No build.gradle found anywhere in the repository!"
+            ls -R # This will list every file in your repo so we can see what's wrong
+            exit 1
+          fi
+          
+          echo "Found project in: $PROJECT_ROOT"
+          cd "$PROJECT_ROOT"
+
+          # 2. Generate the wrapper if it's missing
           gradle wrapper
           
-          # 2. Fix permissions
-          chmod +x gradlew
-          
           # 3. Build the APK
-          ./gradlew assembleDebug --stacktrace
+          chmod +x gradlew
+          ./gradlew assembleDebug
     artifacts:
       - "**/build/outputs/apk/debug/*.apk"
     publishing:
       email:
         recipients:
-          - knightworrior43@gmail.com
+          - knightworrio43@gmail.com
