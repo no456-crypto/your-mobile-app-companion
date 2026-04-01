@@ -4,22 +4,13 @@ workflows:
     max_build_duration: 30
     instance_type: mac_mini_m1
     scripts:
-      - name: Build Android APK
+      - name: Install Gradle and Build
         script: |
-          # This command finds where gradlew is, even if it's in a subfolder
-          GRADLEW_PATH=$(find . -name gradlew | head -n 1)
+          # Install gradle if the wrapper is missing
+          brew install gradle
           
-          if [ -z "$GRADLEW_PATH" ]; then
-            echo "Error: gradlew not found in the repository!"
-            exit 1
-          fi
-          
-          # Move to the directory containing gradlew
-          cd "$(dirname "$GRADLEW_PATH")"
-          
-          # Fix permissions and build
-          chmod +x gradlew
-          ./gradlew assembleDebug
+          # Try to build using the installed gradle instead of the wrapper
+          gradle assembleDebug
     artifacts:
       - "**/build/outputs/apk/debug/*.apk"
     publishing:
