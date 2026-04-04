@@ -34,10 +34,10 @@ const Payment = () => {
   const [selectedPlan, setSelectedPlan] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const copyUPI = () => {
-    navigator.clipboard.writeText(UPI_ID);
+  const copyPhone = () => {
+    navigator.clipboard.writeText(PHONE_NUMBER);
     setCopied(true);
-    toast.success("UPI ID copied!");
+    toast.success("Phone number copied!");
     setTimeout(() => setCopied(false), 2000);
   };
 
