@@ -114,12 +114,12 @@ const Payment = () => {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="rounded-xl bg-muted p-4 text-center space-y-3">
-                  <p className="text-sm text-muted-foreground">Send payment to this UPI ID:</p>
+                  <p className="text-sm text-muted-foreground">Send payment to this number:</p>
                   <div className="flex items-center justify-center gap-2">
                     <code className="rounded-lg bg-card px-4 py-2 text-lg font-bold tracking-wide">
-                      {UPI_ID}
+                      {PHONE_NUMBER}
                     </code>
-                    <Button variant="outline" size="icon" onClick={copyUPI}>
+                    <Button variant="outline" size="icon" onClick={copyPhone}>
                       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                     </Button>
                   </div>
@@ -133,10 +133,13 @@ const Payment = () => {
                   <ol className="list-decimal list-inside space-y-1 text-sm text-muted-foreground">
                     <li>Take a screenshot of your payment</li>
                     <li>
-                      Send it to us on WhatsApp with your email:{" "}
-                      <strong className="text-foreground">{user?.email}</strong>
+                      WhatsApp it to{" "}
+                      <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline">
+                        {PHONE_NUMBER}
+                      </a>{" "}
+                      with your <strong className="text-foreground">email ID</strong> and <strong className="text-foreground">password</strong> you want for your account
                     </li>
-                    <li>We'll activate your plan within a few hours ✅</li>
+                    <li>We'll create/activate your account within a few hours ✅</li>
                   </ol>
                 </div>
 
