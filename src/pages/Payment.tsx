@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, Check, Copy, Sparkles, BookOpen } from "lucide-react";
 import { toast } from "sonner";
 
-const UPI_ID = "yourname@upi"; // ← Replace with your real UPI ID
+const PHONE_NUMBER = "7988310583";
+const WHATSAPP_LINK = `https://wa.me/91${PHONE_NUMBER}`;
 
 const plans = [
   {
