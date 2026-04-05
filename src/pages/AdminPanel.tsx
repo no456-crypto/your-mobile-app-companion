@@ -460,6 +460,38 @@ const AdminPanel = () => {
                 </Button>
               </CardContent>
             </Card>
+
+            {/* Uploaded Books List */}
+            <Card className="border-0 shadow-md">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <BookOpen className="h-4 w-4" />
+                  Uploaded Textbooks ({textbooks.length})
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {textbooks.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No textbooks uploaded yet</p>
+                ) : (
+                  textbooks.map((tb) => (
+                    <div key={tb.id} className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium truncate">{tb.title}</p>
+                        {tb.description && (
+                          <p className="text-xs text-muted-foreground truncate">{tb.description}</p>
+                        )}
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {subjects.find(s => s.id === tb.subject_id)?.name || "No subject"} • {new Date(tb.created_at).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive shrink-0" onClick={() => deleteTextbook(tb.id, tb.file_path)}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ))
+                )}
+              </CardContent>
+            </Card>
           </TabsContent>
 
           {/* ---- USERS TAB ---- */}
