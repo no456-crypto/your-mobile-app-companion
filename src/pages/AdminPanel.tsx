@@ -195,17 +195,36 @@ const AdminPanel = () => {
   // --- PDF Upload ---
   const uploadPdf = async () => {
     if (!pdfFile || !pdfTitle.trim()) return;
+    
+    // Check file size (max 50MB)
+    const maxSize = 50 * 1024 * 1024;
+    if (pdfFile.size > maxSize) {
+      toast.error("File too large! Max 50MB allowed.");
+      return;
+    }
+    
     setUploading(true);
 
     const fileExt = pdfFile.name.split(".").pop();
     const filePath = `${Date.now()}-${pdfTitle.replace(/\s+/g, "-").toLowerCase()}.${fileExt}`;
 
-    const { error: uploadError } = await supabase.storage
-      .from("textbooks")
-      .upload(filePath, pdfFile);
+    try {
+      const { error: uploadError } = await supabase.storage
+        .from("textbooks")
+        .upload(filePath, pdfFile, {
+          cacheControl: "3600",
+          upsert: false,
+        });
 
-    if (uploadError) {
-      toast.error("Failed to upload PDF");
+      if (uploadError) {
+        console.error("Upload error:", uploadError);
+        toast.error(`Upload failed: ${uploadError.message}`);
+        setUploading(false);
+        return;
+      }
+    } catch (err: any) {
+      console.error("Upload exception:", err);
+      toast.error("Upload failed - file may be too large or network issue");
       setUploading(false);
       return;
     }
