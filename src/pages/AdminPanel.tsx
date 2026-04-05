@@ -62,10 +62,12 @@ const AdminPanel = () => {
   const [pdfSubjectId, setPdfSubjectId] = useState<string>("");
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [textbooks, setTextbooks] = useState<{ id: string; title: string; description: string | null; file_path: string; subject_id: string | null; created_at: string }[]>([]);
 
   useEffect(() => {
     fetchSubjects();
     fetchProfiles();
+    fetchTextbooks();
   }, []);
 
   useEffect(() => {
