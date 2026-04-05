@@ -62,10 +62,12 @@ const AdminPanel = () => {
   const [pdfSubjectId, setPdfSubjectId] = useState<string>("");
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [textbooks, setTextbooks] = useState<{ id: string; title: string; description: string | null; file_path: string; subject_id: string | null; created_at: string }[]>([]);
 
   useEffect(() => {
     fetchSubjects();
     fetchProfiles();
+    fetchTextbooks();
   }, []);
 
   useEffect(() => {
@@ -75,6 +77,22 @@ const AdminPanel = () => {
   const fetchSubjects = async () => {
     const { data } = await supabase.from("subjects").select("*").order("sort_order");
     if (data) setSubjects(data);
+  };
+
+  const fetchTextbooks = async () => {
+    const { data } = await supabase.from("textbooks").select("*").order("created_at", { ascending: false });
+    if (data) setTextbooks(data);
+  };
+
+  const deleteTextbook = async (id: string, filePath: string) => {
+    if (!confirm("Delete this textbook?")) return;
+    await supabase.storage.from("textbooks").remove([filePath]);
+    const { error } = await supabase.from("textbooks").delete().eq("id", id);
+    if (error) toast.error("Failed to delete");
+    else {
+      toast.success("Textbook deleted");
+      fetchTextbooks();
+    }
   };
 
   const fetchProfiles = async () => {
@@ -207,6 +225,7 @@ const AdminPanel = () => {
       setPdfDescription("");
       setPdfFile(null);
       setPdfSubjectId("");
+      fetchTextbooks();
     }
     setUploading(false);
   };
@@ -439,6 +458,38 @@ const AdminPanel = () => {
                   <Upload className="mr-2 h-4 w-4" />
                   {uploading ? "Uploading..." : "Upload PDF"}
                 </Button>
+              </CardContent>
+            </Card>
+
+            {/* Uploaded Books List */}
+            <Card className="border-0 shadow-md">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base flex items-center gap-2">
+                  <BookOpen className="h-4 w-4" />
+                  Uploaded Textbooks ({textbooks.length})
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {textbooks.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No textbooks uploaded yet</p>
+                ) : (
+                  textbooks.map((tb) => (
+                    <div key={tb.id} className="flex items-center justify-between rounded-lg bg-muted/50 px-3 py-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium truncate">{tb.title}</p>
+                        {tb.description && (
+                          <p className="text-xs text-muted-foreground truncate">{tb.description}</p>
+                        )}
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {subjects.find(s => s.id === tb.subject_id)?.name || "No subject"} • {new Date(tb.created_at).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive shrink-0" onClick={() => deleteTextbook(tb.id, tb.file_path)}>
+                        <Trash2 className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ))
+                )}
               </CardContent>
             </Card>
           </TabsContent>
