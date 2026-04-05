@@ -225,6 +225,7 @@ const AdminPanel = () => {
       setPdfDescription("");
       setPdfFile(null);
       setPdfSubjectId("");
+      fetchTextbooks();
     }
     setUploading(false);
   };
