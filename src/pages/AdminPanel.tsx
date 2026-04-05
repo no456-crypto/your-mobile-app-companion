@@ -197,7 +197,7 @@ const AdminPanel = () => {
     if (!pdfFile || !pdfTitle.trim()) return;
     
     // Check file size (max 50MB)
-    const maxSize = 50 * 1024 * 1024;
+    const maxSize = 600 * 1024 * 1024;
     if (pdfFile.size > maxSize) {
       toast.error("File too large! Max 50MB allowed.");
       return;
