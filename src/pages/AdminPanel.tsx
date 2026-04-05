@@ -79,6 +79,22 @@ const AdminPanel = () => {
     if (data) setSubjects(data);
   };
 
+  const fetchTextbooks = async () => {
+    const { data } = await supabase.from("textbooks").select("*").order("created_at", { ascending: false });
+    if (data) setTextbooks(data);
+  };
+
+  const deleteTextbook = async (id: string, filePath: string) => {
+    if (!confirm("Delete this textbook?")) return;
+    await supabase.storage.from("textbooks").remove([filePath]);
+    const { error } = await supabase.from("textbooks").delete().eq("id", id);
+    if (error) toast.error("Failed to delete");
+    else {
+      toast.success("Textbook deleted");
+      fetchTextbooks();
+    }
+  };
+
   const fetchProfiles = async () => {
     const { data } = await supabase.from("profiles").select("*").order("created_at", { ascending: false });
     if (data) setProfiles(data);
